@@ -21,32 +21,30 @@ public class AuthenticationController(AuthenticationUseCases authenticationUseCa
 
         return result switch
         {
-            AuthenticationResult.Succeeded => NoContent(),
-            AuthenticationResult.InvalidCredentials => Unauthorized(new ProblemDetails
-            {
-                Title = "Authentication failed",
-                Detail = "The email or password is incorrect.",
-                Status = StatusCodes.Status401Unauthorized
-            }),
-            AuthenticationResult.LockedOut => StatusCode(StatusCodes.Status423Locked, new ProblemDetails
-            {
-                Title = "Account locked",
-                Detail = "Your account is temporarily locked. Please try again later.",
-                Status = StatusCodes.Status423Locked
-            }),
-            AuthenticationResult.NotAllowed => StatusCode(StatusCodes.Status403Forbidden, new ProblemDetails
-            {
-                Title = "Email confirmation required",
-                Detail = "You must confirm your email address before signing in.",
-                Status = StatusCodes.Status403Forbidden
-            }),
-            AuthenticationResult.RequiresTwoFactor => Conflict(new ProblemDetails
-            {
-                Title = "Two-factor authentication required",
-                Detail = "Additional authentication is required.",
-                Status = StatusCodes.Status409Conflict
-            }),
-            _ => StatusCode(StatusCodes.Status500InternalServerError),
+            AuthenticationResult.InvalidCredentials => Problem(
+                title: "Authentication failed",
+                detail: "The email or password is incorrect.",
+                statusCode: StatusCodes.Status401Unauthorized),
+
+            AuthenticationResult.LockedOut => Problem (
+                title: "Account locked",
+                detail: "Your account is temporarily locked. Please try again later.",
+                statusCode: StatusCodes.Status423Locked
+            ),
+            AuthenticationResult.NotAllowed => Problem
+            (
+                title: "Email confirmation required",
+                detail: "You must confirm your email address before signing in.",
+                statusCode: StatusCodes.Status403Forbidden
+            ),
+            
+            AuthenticationResult.RequiresTwoFactor => Problem(
+                title: "Two-factor authentication required",
+                detail: "Additional authentication is required.",
+                statusCode: StatusCodes.Status409Conflict
+            ),
+            
+            _ => Problem(statusCode: StatusCodes.Status500InternalServerError)
         };
     }
 
