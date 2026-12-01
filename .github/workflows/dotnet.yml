@@ -28,19 +28,11 @@ jobs:
       run: dotnet test --no-build --verbosity normal
     - name: Date
       run: date
-      
     - name: Front End React With Vite
-      # You may pin to the exact commit or the version.
-      # uses: cemcoe/web-to-apk-action@abf57972b924937aad146316b31f048c9c487224
       uses: actions/setup-node@v4
-      # cemcoe/web-to-apk-action@v14
-        with:
-          node-version: 22.x
-          cache: 'npm'
-          run: npm ci
-          run: npm build
-          
-          # build_command: 
-          # Web build output directory
-          web_dir: src/Frontend/
+      with:
+        node-version: 22.x
+        cache: 'npm'
+        run: npm ci
+        web_dir: src/Frontend/
           
